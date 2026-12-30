@@ -9,7 +9,6 @@ import {
   CircularProgress,
   Container,
 
-  Grid,
   Link,
   List,
   ListItem,
@@ -261,9 +260,9 @@ export default function GSRReport() {
         with the meeting before attending an event.
       </Alert>
 
-      <Grid container spacing={2.5}>
+      <Box sx={{display:"grid",gridTemplateColumns:{xs:"1fr",lg:"repeat(2,minmax(0,1fr))"},gap:2.5}}>
         {sections.map(({ title, icon: Icon, items }, sectionIndex) => (
-          <Grid item xs={12} md={6} key={title}>
+          <Box key={title} sx={{minWidth:0}}>
             <Paper
               component="section"
               elevation={0}
@@ -334,9 +333,9 @@ export default function GSRReport() {
                 </List>
               )}
             </Paper>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
 
       <Paper
         elevation={0}

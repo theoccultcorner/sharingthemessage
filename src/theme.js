@@ -9,17 +9,17 @@ const theme = createTheme({
     text: { primary: "#172522", secondary: "#60706b" },
     success: { main: "#34785f" },
   },
-  shape: { borderRadius: 16 },
+  shape: { borderRadius: 18 },
   typography: {
     fontFamily: 'Inter, "Segoe UI", system-ui, -apple-system, sans-serif',
     h1: { fontWeight: 750, letterSpacing: "-0.045em" },
     h2: { fontWeight: 740, letterSpacing: "-0.035em" },
-    h3: { fontWeight: 720, letterSpacing: "-0.025em" },
-    h4: { fontWeight: 720, letterSpacing: "-0.02em" },
     h5: { fontWeight: 700 },
     h6: { fontWeight: 680 },
     button: { fontWeight: 700, textTransform: "none", letterSpacing: 0 },
     body1: { lineHeight: 1.65 },
+    h3: { fontWeight: 750, letterSpacing:"-0.03em", fontSize:"clamp(2rem,4vw,3rem)" },
+    h4: { fontWeight: 740, letterSpacing:"-0.025em", fontSize:"clamp(1.8rem,3.2vw,2.25rem)" },
   },
   components: {
     MuiCssBaseline: {
@@ -33,8 +33,9 @@ const theme = createTheme({
       styleOverrides: { root: { minHeight: 44, borderRadius: 12, paddingInline: 18 } },
     },
     MuiCard: {
-      styleOverrides: { root: { border: "1px solid rgba(21,63,58,.09)", boxShadow: "0 12px 34px rgba(25,55,49,.08)" } },
+      styleOverrides: { root: { border: "1px solid rgba(21,63,58,.09)", boxShadow: "0 4px 16px rgba(25,55,49,.06)" } },
     },
+    MuiCardContent: { styleOverrides: { root: { padding: 22, "@media(max-width:600px)":{padding:16}, "&:last-child":{paddingBottom:22} } } },
     MuiPaper: {
       styleOverrides: { root: { backgroundImage: "none" } },
     },

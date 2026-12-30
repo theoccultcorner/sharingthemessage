@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Accordion, AccordionDetails, AccordionSummary, Box, Chip, Container, Grid, Paper, Stack, Typography } from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Box, Chip, Container, Paper, Stack, Typography } from "@mui/material";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import HeadphonesRoundedIcon from "@mui/icons-material/HeadphonesRounded";
 import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
@@ -27,9 +27,9 @@ export default function Audiobooks() {
         <Chip icon={<HeadphonesRoundedIcon />} label="29 recordings" sx={{ bgcolor: "primary.light", color: "primary.dark", fontWeight: 700 }} />
       </Stack>
 
-      <Grid container spacing={2.5}>
+      <Box sx={{display:"grid",gap:2.5}}>
         {books.map((book, bookIndex) => (
-          <Grid item xs={12} key={book.title}>
+          <Box key={book.title} sx={{minWidth:0}}>
             <Paper elevation={0} sx={{ border: "1px solid rgba(21,63,58,.1)", overflow: "hidden" }}>
               <Accordion expanded={openBook === bookIndex} onChange={(_, expanded) => setOpenBook(expanded ? bookIndex : -1)} sx={{ m: "0 !important", border: 0, borderRadius: "0 !important" }}>
                 <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />} sx={{ px: { xs: 2.5, md: 3.5 }, py: 1.25, "& .MuiAccordionSummary-content": { alignItems: "center", gap: 2 } }}>
@@ -48,7 +48,7 @@ export default function Audiobooks() {
                           </AccordionSummary>
                           <AccordionDetails sx={{ p: { xs: 1, sm: 2 } }}>
                             <Box sx={{ position: "relative", pt: "56.25%", overflow: "hidden", borderRadius: 3, bgcolor: "#0b2b28" }}>
-                              <Box component="iframe" src={`https://www.youtube.com/embed/${videoId}`} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />
+                              {openBook===bookIndex && openChapter===key && <Box component="iframe" loading="lazy" src={`https://www.youtube.com/embed/${videoId}`} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }} />}
                             </Box>
                           </AccordionDetails>
                         </Accordion>
@@ -58,9 +58,9 @@ export default function Audiobooks() {
                 </AccordionDetails>
               </Accordion>
             </Paper>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
     </Container>
   );
 }

@@ -52,17 +52,17 @@ const Meditation = () => {
     <Box>
       <Container maxWidth="md" sx={{ py: { xs: 3, md: 5 } }}>
         <Typography variant="overline" color="secondary.dark" sx={{ fontWeight: 800, letterSpacing: ".12em" }}>JUST FOR TODAY</Typography>
-        <Typography variant="h4" sx={{ mb: 3 }}>Daily meditation</Typography>
+        <Typography component="h1" variant="h4" sx={{ mb: 3 }}>Daily meditation</Typography>
         {loading ? (
           <CircularProgress />
         ) : error ? (
           <Alert severity="error">{error}</Alert>
         ) : meditation ? (
-          <Paper elevation={0} sx={{ p: { xs: 3, md: 5 }, whiteSpace: "pre-line", border: "1px solid rgba(21,63,58,.1)", boxShadow: "0 16px 42px rgba(25,55,49,.08)" }}>
+          <Paper elevation={0} sx={{ p: { xs: 3, md: 5 }, whiteSpace: "pre-line", border: "1px solid rgba(21,63,58,.1)", boxShadow: "0 12px 34px rgba(25,55,49,.07)", borderTop: "4px solid #c98232" }}>
             <Typography variant="h5" sx={{ mb: 2, fontWeight: 600 }}>
               {meditation.date}
             </Typography>
-            <Typography variant="body1" sx={{ lineHeight: 1.85, fontSize: "1.08rem" }}>
+            <Typography variant="body1" sx={{ lineHeight: 1.9, fontSize: "1.08rem", maxWidth:"68ch", mx:"auto" }}>
               {meditation.text}
             </Typography>
           </Paper>

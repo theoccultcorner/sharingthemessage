@@ -1,21 +1,23 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Login from "./components/Login";
 import CreateScreenName from "./components/CreateScreenName";
-import Home from "./pages/Home";
-import Profile from "./pages/Profile";
-import Meetings from "./pages/Meetings";
-import Meditation from "./pages/Meditation";
-import Chatroom from "./pages/ChatRoom";
-import PhoneList from "./pages/PhoneList";
-import StmGsrReportPage from "./pages/StmGsrReportPage";
-import Audiobooks from "./pages/Audiobooks";
-import MembersList from "./pages/MembersList";
-import SponsorChat from "./pages/SponsorChat"; // ✅ Import SponsorChat
 import AppShell from "./components/AppShell";
 import { ThemeProvider } from "@mui/material/styles";
 import { Box, CircularProgress, CssBaseline } from "@mui/material";
 import theme from "./theme";
+
+const Home = lazy(() => import("./pages/Home"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Meetings = lazy(() => import("./pages/Meetings"));
+const Meditation = lazy(() => import("./pages/Meditation"));
+const Chatroom = lazy(() => import("./pages/ChatRoom"));
+const PhoneList = lazy(() => import("./pages/PhoneList"));
+const StmGsrReportPage = lazy(() => import("./pages/StmGsrReportPage"));
+const Audiobooks = lazy(() => import("./pages/Audiobooks"));
+const MembersList = lazy(() => import("./pages/MembersList"));
+const SponsorChat = lazy(() => import("./pages/SponsorChat"));
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading, screenName } = useAuth();
@@ -26,7 +28,7 @@ const ProtectedRoute = ({ children }) => {
     return <Navigate to="/create-screen-name" />;
   }
 
-  return <AppShell>{children}</AppShell>;
+  return <AppShell><Suspense fallback={<Box role="status" sx={{ minHeight: "50vh", display: "grid", placeItems: "center" }}><CircularProgress size={32} aria-label="Loading section" /></Box>}>{children}</Suspense></AppShell>;
 };
 
 const ScreenNameRoute = ({ children }) => {
