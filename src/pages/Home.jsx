@@ -14,7 +14,7 @@ const actions = [
   { title: "Find a meeting", detail: "Today's local and regional schedule", path: "/meetings", icon: GroupsRoundedIcon, tone: "#dcece6" },
   { title: "Daily meditation", detail: "A quiet moment for today", path: "/meditation", icon: AutoStoriesRoundedIcon, tone: "#f7e8d2" },
   { title: "Call the fellowship", detail: "Reach someone in your community", path: "/phone-list", icon: ContactPhoneRoundedIcon, tone: "#e2e8f4" },
-  { title: "Talk with M.A.T.T.", detail: "Private AI-powered recovery support", path: "/sponsor-chat", icon: PsychologyRoundedIcon, tone: "#e9e2f3" },
+  { title: "Talk with M.A.T.T.", detail: "Guided reflection and optional AI support", path: "/sponsor-chat", icon: PsychologyRoundedIcon, tone: "#e9e2f3" },
 ];
 
 export default function Home() {
@@ -82,3 +82,4 @@ export default function Home() {
     </Container>
   );
 }
+

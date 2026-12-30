@@ -1,0 +1,11 @@
+import React from "react";
+import {render,screen,fireEvent,waitFor} from "@testing-library/react";
+import SponsorChat from "./SponsorChat";
+import {guidedReply} from "./mattSupport";
+jest.mock("../firebase",()=>({auth:{currentUser:{getIdToken:async()=>"fake-token"}}}));
+beforeEach(()=>{global.fetch=jest.fn();HTMLElement.prototype.scrollIntoView=jest.fn()});
+test("guided support displays a scripted reply without network requests", async()=>{render(<SponsorChat/>);fireEvent.click(screen.getByText("I'm having cravings"));await waitFor(()=>expect(screen.getByText(/moving away from anything/)).toBeInTheDocument());expect(global.fetch).not.toHaveBeenCalled();expect(screen.getByText("Guided support")).toBeInTheDocument();fireEvent.click(screen.getByRole("button",{name:"Clear conversation"}));expect(screen.queryByText(/moving away from anything/)).not.toBeInTheDocument()});
+test("live AI explicitly enabled, handles unavailable provider with labeled offline support",async()=>{global.fetch.mockResolvedValue({ok:false,json:async()=>({error:"No credits"})});render(<SponsorChat/>);fireEvent.click(screen.getByRole("checkbox",{name:/Use live AI/}));fireEvent.change(screen.getByRole("textbox",{name:"Your message"}),{target:{value:"I feel alone"}});fireEvent.click(screen.getByRole("button",{name:"Send"}));await waitFor(()=>expect(screen.getByText(/Feeling alone can be painful/)).toBeInTheDocument());expect(global.fetch).toHaveBeenCalledTimes(1);expect(screen.getByText(/scripted offline support suggestion/)).toBeInTheDocument()});
+test("live reply is shown in text",async()=>{global.fetch.mockResolvedValue({ok:true,json:async()=>({reply:"Try calling your sponsor."})});render(<SponsorChat/>);fireEvent.click(screen.getByRole("checkbox",{name:/Use live AI/}));fireEvent.change(screen.getByRole("textbox",{name:"Your message"}),{target:{value:"hello"}});fireEvent.click(screen.getByRole("button",{name:"Send"}));await waitFor(()=>expect(screen.getByText("Try calling your sponsor.")).toBeInTheDocument());expect(screen.getByText("Live AI")).toBeInTheDocument()});
+test("guided urgent input encourages real support",()=>{expect(guidedReply("I want to kill myself")).toMatch(/911.*988/);expect(guidedReply("find a meeting")).toMatch(/meeting/);});
+
